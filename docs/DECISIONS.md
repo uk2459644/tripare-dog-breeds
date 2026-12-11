@@ -58,11 +58,3 @@ Every gallery image shows author, license and source with tappable license/sourc
 
 ## 10. Environment config
 `react-native-dotenv` (a Babel plugin) inlines `.env` at bundle time: no native module, works in Jest. Every value has a validated default in `src/config/env.ts`, so a missing `.env` still runs.
-
-## 11. Version pinning (a lesson from this build)
-`react-native-screens@4.31` failed to bundle on RN 0.83 (codegen error) even though its peer range said `react-native: *`. Native libraries are pinned to exact versions that bundled cleanly, and CI runs a release bundle so the same class of break is caught on every push.
-
-## Assumptions and API notes
-* The live docs say `page[size]` max is 1000 and that there are ~20 groups, while the brief says 48/page and 9 groups. I follow the brief (48/page) but derive page count and group list from the responses, never from constants.
-* If the API returns records without `id`/`name`, they are skipped and counted; they never crash a sync.
-* I could not call the API from the build environment (outbound access blocked), so the parsers were written against the documented schema and fixture-tested. **First thing to do on a device: run a real sync and check the banner reaches "Last synced just now".**

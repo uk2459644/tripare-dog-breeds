@@ -66,12 +66,13 @@ One reading before scrolling the list and one after scrolling it.
 
 ### 3b. System trace while scrolling the list (Android Studio Profiler)
 
-Screenshot: [`docs/screenshots/profiler-list.png`](screenshots/profiler-list.png) (Capture System Activities / System Trace; ~20 s capture, ~3.5 s window expanded).
+Screenshot: [`docs/screenshots/profiler-list.PNG`](screenshots/profiler-list.PNG) (Capture System Activities / System Trace; ~21 s capture, ~3.7 s window expanded, `VSync guide` enabled).
 
 What the trace shows:
-* VSYNC is regular, with the app producing a frame for most vsync intervals during the scroll.
-* The **Frames** track is mostly normal frames with intermittent red (slow) frames spread across the window, not a sustained run of them.
-* The app's main thread and render activity are continuous but not saturating.
+* `VSYNC` is regular, with `SurfaceFlinger` and `BufferQueue` active across the scroll window.
+* The **Frames** track is mostly normal frames with intermittent red (slow) frames spread across the ~3.7 s window, not a sustained run of them.
+* Under **Threads (35)**, the app's main/render activity is continuous and aligned with vsync without saturating CPU usage (`CPU cores (8)`).
+* **Process Memory (RSS)** is collapsed in this capture; memory numbers were captured separately via `dumpsys meminfo` (see 3a). No separate memory profiler screenshot is in `docs/screenshots/`.
 
 What it does **not** give is a number: I did not count slow frames from the image, so no jank percentage is claimed here. 
 

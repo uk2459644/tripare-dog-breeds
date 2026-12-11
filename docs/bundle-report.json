@@ -1,0 +1,67 @@
+{
+  "platform": "android",
+  "jsBytes": 1667861,
+  "hbcBytes": 2567473,
+  "top": [
+    {
+      "name": "react-native",
+      "bytes": 811493
+    },
+    {
+      "name": "@react-navigation/core",
+      "bytes": 106419
+    },
+    {
+      "name": "[unmapped]",
+      "bytes": 96075
+    },
+    {
+      "name": "@shopify/flash-list",
+      "bytes": 79081
+    },
+    {
+      "name": "@tanstack/query-core",
+      "bytes": 69402
+    },
+    {
+      "name": "app code (src/)",
+      "bytes": 65666
+    },
+    {
+      "name": "@react-native/virtualized-lists",
+      "bytes": 57825
+    },
+    {
+      "name": "react-native-screens",
+      "bytes": 42428
+    },
+    {
+      "name": "@react-navigation/elements",
+      "bytes": 41102
+    },
+    {
+      "name": "[no source]",
+      "bytes": 32742
+    },
+    {
+      "name": "@react-navigation/native",
+      "bytes": 28933
+    },
+    {
+      "name": "buffer",
+      "bytes": 25524
+    },
+    {
+      "name": "@react-navigation/routers",
+      "bytes": 23253
+    },
+    {
+      "name": "@react-navigation/native-stack",
+      "bytes": 20942
+    },
+    {
+      "name": "http-status-codes",
+      "bytes": 13983
+    }
+  ]
+}

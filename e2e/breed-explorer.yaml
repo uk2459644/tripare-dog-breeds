@@ -1,0 +1,29 @@
+# Maestro flow: critical path = search -> open breed -> traits -> gallery -> back.
+# Run:  maestro test e2e/breed-explorer.yaml
+# Android appId shown; for iOS use appId: org.reactjs.native.example.TripareDogBreeds
+appId: com.triparedogbreeds
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Last synced.*'
+    timeout: 30000
+- tapOn:
+    id: 'search-input'
+- inputText: 'retriever'
+- assertVisible: '.*Retriever.*'
+- tapOn: '.*Retriever.*'
+- assertVisible: 'Overview'
+- tapOn:
+    id: 'tab-Traits'
+- assertVisible: 'Energy'
+- assertVisible: 'Daily exercise'
+- tapOn:
+    id: 'tab-Gallery'
+- assertVisible: '1 / .*'
+- swipe:
+    direction: LEFT
+- assertVisible: '2 / .*'
+- back
+- assertVisible:
+    id: 'breed-list'
